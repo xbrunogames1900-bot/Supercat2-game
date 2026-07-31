@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Cat 2 – O Reino Perdido</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="title-screen" class="screen">
+        <h1>SUPER CAT 2</h1>
+        <h2>O Reino Perdido</h2>
+        <div class="menu-buttons">
+            <button id="start-btn" class="btn primary">🗺️ MAPA DO REINO</button>
+            <button id="village-btn" class="btn cat-world">🏠 VILA DOS GATOS</button>
+            <button id="settings-btn" class="btn">⚙️ DEFINIÇÕES</button>
+        </div>
+    </div>
+
+    <div id="map-screen" class="screen hidden">
+        <div class="map-hud">
+            <span>🌍 Reino Perdido</span>
+            <span>🔑 Chaves: <strong id="keys-display">0/5</strong></span>
+            <span>🗿 Relíquias: <strong id="relics-display">0/12</strong></span>
+            <span>🥇 Medalhas: <strong id="medals-display">0/15</strong></span>
+            <button id="map-menu-btn" class="btn small">Menu</button>
+        </div>
+        <div id="overworld-map" class="map-container"></div>
+    </div>
+
+    <div id="village-screen" class="screen hidden">
+        <h2>🏠 Vila dos Gatos <span id="village-level-text">(Nível 1)</span></h2>
+        <div id="village-content" class="village-box"></div>
+        <button id="close-village-btn" class="btn primary">Voltar ao Mapa</button>
+    </div>
+
+    <div id="settings-screen" class="screen hidden">
+        <h2>⚙️ Definições</h2>
+        <div class="settings-group">
+            <label><input type="checkbox" id="mobile-toggle"> 📱 Modo Telemóvel</label>
+        </div>
+        <button id="close-settings-btn" class="btn primary">Voltar</button>
+    </div>
+
+    <div id="game-screen" class="screen hidden">
+        <div class="hud">
+            <span id="world-title">Mundo 1</span>
+            <span>Vidas: <strong id="lives-display">3</strong> 🖤</span>
+            <span>Moedas: <strong id="coins-display">0</strong> 🪙</span>
+            <button id="exit-level-btn" class="btn small">Sair</button>
+        </div>
+        <div class="canvas-container">
+            <canvas id="gameCanvas" width="800" height="400"></canvas>
+            <div id="mobile-controls" class="mobile-controls hidden">
+                <div class="mobile-dir">
+                    <button id="btn-left" class="touch-btn">◀</button>
+                    <button id="btn-right" class="touch-btn">▶</button>
+                </div>
+                <div class="mobile-action">
+                    <button id="btn-jump" class="touch-btn jump-btn">▲</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

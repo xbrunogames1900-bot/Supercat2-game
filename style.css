@@ -1,0 +1,178 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #0b021a;
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    user-select: none;
+}
+
+.screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 800px;
+    height: 520px;
+    background: #150527;
+    border: 4px solid #9b59b6;
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(155, 89, 182, 0.5);
+    position: relative;
+    box-sizing: border-box;
+    padding: 20px;
+}
+
+.hidden { display: none !important; }
+
+h1 { font-size: 52px; color: #f1c40f; margin: 0; text-shadow: 3px 3px #d35400; }
+h2 { font-size: 24px; color: #a855f7; margin-bottom: 15px; }
+
+.menu-buttons { display: flex; flex-direction: column; gap: 12px; width: 280px; }
+
+.btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #34495e;
+    color: white;
+    transition: all 0.2s;
+    box-shadow: 0 4px 0 #1a252f;
+}
+.btn:hover { transform: translateY(-2px); filter: brightness(1.2); }
+.btn:active { transform: translateY(2px); box-shadow: none; }
+.btn.primary { background: #2ecc71; box-shadow: 0 4px 0 #27ae60; }
+.btn.cat-world { background: #f1c40f; color: #000; box-shadow: 0 4px 0 #f39c12; }
+.btn.small { padding: 4px 10px; font-size: 12px; }
+
+/* MAPA DO MUNDO (OVERWORLD) */
+.map-hud {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    background: #0d021a;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+.map-container {
+    width: 100%;
+    height: 380px;
+    background: #1e272e;
+    border: 2px solid #8e44ad;
+    border-radius: 8px;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: space-around;
+    justify-content: space-around;
+    padding: 20px;
+    box-sizing: border-box;
+}
+.map-node {
+    width: 100px;
+    height: 90px;
+    background: #2c3e50;
+    border: 2px solid #f1c40f;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 13px;
+    text-align: center;
+}
+.map-node:hover { transform: scale(1.08); background: #8e44ad; }
+.map-node.locked { opacity: 0.4; filter: grayscale(1); cursor: not-allowed; }
+
+/* VILA DOS GATOS */
+.village-box {
+    width: 100%;
+    height: 320px;
+    background: #0d021a;
+    border: 2px solid #8e44ad;
+    border-radius: 8px;
+    padding: 15px;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+    overflow-y: auto;
+}
+
+/* DEFINIÇÕES & CRÉDITOS */
+.settings-group { display: flex; flex-direction: column; gap: 12px; width: 320px; margin-bottom: 20px; }
+.settings-group label { display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
+.credits-content { text-align: center; line-height: 1.6; margin-bottom: 20px; }
+
+/* CANVAS & CONTROLO TELEMÓVEL */
+.hud {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 15px;
+    background: #000;
+    font-size: 14px;
+}
+.canvas-container { position: relative; width: 800px; height: 400px; }
+canvas { background: #1e392a; display: block; }
+
+.mobile-controls {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+.mobile-dir, .mobile-action { display: flex; gap: 12px; pointer-events: auto; }
+.touch-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: manipulation;
+}
+.touch-btn:active { background: rgba(241, 196, 15, 0.6); }
+
+/* MODAL DE PAUSA */
+.modal {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+.modal-content {
+    background: #150527;
+    border: 3px solid #f1c40f;
+    border-radius: 10px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 240px;
+}
